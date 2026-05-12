@@ -1,0 +1,324 @@
+{
+  "nodes": [
+    {
+      "id": "chatOpenAI_0",
+      "position": { "x": 100, "y": 100 },
+      "type": "customNode",
+      "data": {
+        "id": "chatOpenAI_0",
+        "label": "ChatOpenAI",
+        "version": 6,
+        "name": "chatOpenAI",
+        "type": "ChatOpenAI",
+        "baseClasses": ["ChatOpenAI", "BaseChatModel", "BaseLanguageModel", "Runnable"],
+        "category": "Chat Models",
+        "description": "Wrapper around OpenAI large language models that use the Chat endpoint",
+        "inputParams": [
+          {
+            "label": "Connect Credential",
+            "name": "credential",
+            "type": "credential",
+            "credentialNames": ["openAIApi"]
+          },
+          {
+            "label": "Model Name",
+            "name": "modelName",
+            "type": "asyncOptions",
+            "loadMethod": "listModels",
+            "default": "gpt-4o-mini"
+          },
+          {
+            "label": "Temperature",
+            "name": "temperature",
+            "type": "number",
+            "step": 0.1,
+            "default": 0.3,
+            "optional": true
+          },
+          {
+            "label": "Max Tokens",
+            "name": "maxTokens",
+            "type": "number",
+            "optional": true,
+            "additionalParams": true
+          },
+          {
+            "label": "Streaming",
+            "name": "streaming",
+            "type": "boolean",
+            "default": true,
+            "optional": true,
+            "additionalParams": true
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "modelName": "gpt-4o-mini",
+          "temperature": 0.3,
+          "streaming": true,
+          "maxTokens": 1024
+        },
+        "outputAnchors": [
+          {
+            "id": "chatOpenAI_0-output-chatOpenAI-ChatOpenAI|BaseChatModel|BaseLanguageModel|Runnable",
+            "name": "chatOpenAI",
+            "label": "ChatOpenAI",
+            "description": "",
+            "type": "ChatOpenAI | BaseChatModel | BaseLanguageModel | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 574,
+      "selected": false,
+      "positionAbsolute": { "x": 100, "y": 100 },
+      "dragging": false
+    },
+    {
+      "id": "structuredOutputParser_0",
+      "position": { "x": 100, "y": 750 },
+      "type": "customNode",
+      "data": {
+        "id": "structuredOutputParser_0",
+        "label": "Structured Output Parser",
+        "version": 1,
+        "name": "structuredOutputParser",
+        "type": "StructuredOutputParser",
+        "baseClasses": ["StructuredOutputParser", "BaseLLMOutputParser", "Runnable"],
+        "category": "Output Parsers",
+        "description": "Parse the output of an LLM call into a given (JSON) structure",
+        "inputParams": [
+          {
+            "label": "Autofix",
+            "name": "autofixParser",
+            "type": "boolean",
+            "optional": true,
+            "description": "In the event that the first call fails, will make another call to the model to fix any errors"
+          },
+          {
+            "label": "JSON Schema",
+            "name": "jsonSchema",
+            "type": "json",
+            "description": "JSON schema for the expected output format"
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "autofixParser": true,
+          "jsonSchema": {
+            "title": {
+              "type": "string",
+              "description": "SEO page title, 50-60 characters, includes primary keyword, compelling and click-worthy"
+            },
+            "meta_description": {
+              "type": "string",
+              "description": "Meta description, 150-160 characters, includes primary keyword, contains a call-to-action"
+            },
+            "h1": {
+              "type": "string",
+              "description": "Main H1 heading, different wording from title, includes product name and key benefit"
+            },
+            "description": {
+              "type": "string",
+              "description": "Product description, 2-3 paragraphs, naturally includes keywords, highlights benefits over features"
+            },
+            "bullets": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "5 key product features/benefits as concise bullet points, each starting with an action verb or adjective"
+            }
+          }
+        },
+        "outputAnchors": [
+          {
+            "id": "structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser|BaseLLMOutputParser|Runnable",
+            "name": "structuredOutputParser",
+            "label": "StructuredOutputParser",
+            "description": "",
+            "type": "StructuredOutputParser | BaseLLMOutputParser | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 400,
+      "selected": false,
+      "positionAbsolute": { "x": 100, "y": 750 },
+      "dragging": false
+    },
+    {
+      "id": "chatPromptTemplate_0",
+      "position": { "x": 500, "y": 100 },
+      "type": "customNode",
+      "data": {
+        "id": "chatPromptTemplate_0",
+        "label": "Chat Prompt Template",
+        "version": 1,
+        "name": "chatPromptTemplate",
+        "type": "ChatPromptTemplate",
+        "baseClasses": ["ChatPromptTemplate", "BaseChatPromptTemplate", "BasePromptTemplate", "Runnable"],
+        "category": "Prompts",
+        "description": "Schema to represent a chat prompt",
+        "inputParams": [
+          {
+            "label": "System Message",
+            "name": "systemMessagePrompt",
+            "type": "string",
+            "rows": 4
+          },
+          {
+            "label": "Human Message",
+            "name": "humanMessagePrompt",
+            "type": "string",
+            "rows": 4,
+            "description": "This prompt accepts {input_variables}"
+          },
+          {
+            "label": "Format Prompt Values",
+            "name": "promptValues",
+            "type": "json",
+            "optional": true,
+            "acceptVariable": true,
+            "list": true
+          }
+        ],
+        "inputAnchors": [
+          {
+            "label": "Output Parser",
+            "name": "outputParser",
+            "type": "BaseLLMOutputParser",
+            "optional": true
+          }
+        ],
+        "inputs": {
+          "systemMessagePrompt": "You are an expert SEO copywriter specializing in e-commerce product pages. Your task is to generate compelling, search-engine-optimized content that converts visitors into buyers.\n\nGuidelines:\n- Title: 50-60 characters, include the primary keyword near the front\n- Meta description: 150-160 characters, include a call-to-action\n- H1: Different wording than the title, include product name and primary benefit\n- Description: 2-3 paragraphs, naturally integrate all keywords, focus on benefits over features, use active voice\n- Bullets: Exactly 5 items, start each with an action verb or adjective, be specific and quantifiable where possible\n\nIMPORTANT: Output ONLY valid JSON. No markdown fences, no extra text.\n\n{format_instructions}",
+          "humanMessagePrompt": "Generate SEO content for the following product:\n\nProduct Name: {product_name}\nCategory: {category}\nTarget Keywords: {keywords}\n\nRemember to naturally incorporate all the provided keywords throughout the content.",
+          "outputParser": "{{structuredOutputParser_0.data.instance}}",
+          "promptValues": {
+            "product_name": "{{$flow.input.product_name}}",
+            "category": "{{$flow.input.category}}",
+            "keywords": "{{$flow.input.keywords}}"
+          }
+        },
+        "outputAnchors": [
+          {
+            "id": "chatPromptTemplate_0-output-chatPromptTemplate-ChatPromptTemplate|BaseChatPromptTemplate|BasePromptTemplate|Runnable",
+            "name": "chatPromptTemplate",
+            "label": "ChatPromptTemplate",
+            "description": "",
+            "type": "ChatPromptTemplate | BaseChatPromptTemplate | BasePromptTemplate | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 700,
+      "selected": false,
+      "positionAbsolute": { "x": 500, "y": 100 },
+      "dragging": false
+    },
+    {
+      "id": "llmChain_0",
+      "position": { "x": 900, "y": 300 },
+      "type": "customNode",
+      "data": {
+        "id": "llmChain_0",
+        "label": "LLM Chain",
+        "version": 3,
+        "name": "llmChain",
+        "type": "LLMChain",
+        "baseClasses": ["LLMChain", "BaseChain", "Runnable"],
+        "category": "Chains",
+        "description": "Chain to run queries against LLMs",
+        "inputParams": [
+          {
+            "label": "Chain Name",
+            "name": "chainName",
+            "type": "string",
+            "placeholder": "Name Your Chain",
+            "optional": true
+          }
+        ],
+        "inputAnchors": [
+          {
+            "label": "Language Model",
+            "name": "model",
+            "type": "BaseLanguageModel"
+          },
+          {
+            "label": "Prompt",
+            "name": "prompt",
+            "type": "BasePromptTemplate"
+          },
+          {
+            "label": "Output Parser",
+            "name": "outputParser",
+            "type": "BaseLLMOutputParser",
+            "optional": true
+          }
+        ],
+        "inputs": {
+          "model": "{{chatOpenAI_0.data.instance}}",
+          "prompt": "{{chatPromptTemplate_0.data.instance}}",
+          "outputParser": "{{structuredOutputParser_0.data.instance}}",
+          "chainName": "SEO Generator Chain"
+        },
+        "outputAnchors": [
+          {
+            "id": "llmChain_0-output-llmChain-LLMChain|BaseChain|Runnable",
+            "name": "llmChain",
+            "label": "LLMChain",
+            "description": "",
+            "type": "LLMChain | BaseChain | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 507,
+      "selected": false,
+      "positionAbsolute": { "x": 900, "y": 300 },
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "chatOpenAI_0",
+      "sourceHandle": "chatOpenAI_0-output-chatOpenAI-ChatOpenAI|BaseChatModel|BaseLanguageModel|Runnable",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-model-BaseLanguageModel",
+      "type": "buttonedge",
+      "id": "chatOpenAI_0-chatOpenAI_0-output-chatOpenAI-ChatOpenAI|BaseChatModel|BaseLanguageModel|Runnable-llmChain_0-llmChain_0-input-model-BaseLanguageModel"
+    },
+    {
+      "source": "structuredOutputParser_0",
+      "sourceHandle": "structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser|BaseLLMOutputParser|Runnable",
+      "target": "chatPromptTemplate_0",
+      "targetHandle": "chatPromptTemplate_0-input-outputParser-BaseLLMOutputParser",
+      "type": "buttonedge",
+      "id": "structuredOutputParser_0-structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser|BaseLLMOutputParser|Runnable-chatPromptTemplate_0-chatPromptTemplate_0-input-outputParser-BaseLLMOutputParser"
+    },
+    {
+      "source": "structuredOutputParser_0",
+      "sourceHandle": "structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser|BaseLLMOutputParser|Runnable",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-outputParser-BaseLLMOutputParser",
+      "type": "buttonedge",
+      "id": "structuredOutputParser_0-structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser|BaseLLMOutputParser|Runnable-llmChain_0-llmChain_0-input-outputParser-BaseLLMOutputParser"
+    },
+    {
+      "source": "chatPromptTemplate_0",
+      "sourceHandle": "chatPromptTemplate_0-output-chatPromptTemplate-ChatPromptTemplate|BaseChatPromptTemplate|BasePromptTemplate|Runnable",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-prompt-BasePromptTemplate",
+      "type": "buttonedge",
+      "id": "chatPromptTemplate_0-chatPromptTemplate_0-output-chatPromptTemplate-ChatPromptTemplate|BaseChatPromptTemplate|BasePromptTemplate|Runnable-llmChain_0-llmChain_0-input-prompt-BasePromptTemplate"
+    }
+  ],
+  "viewport": { "x": 0, "y": 0, "zoom": 0.8 }
+}
